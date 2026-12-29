@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Open my journal</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#000;color:#fff;font:17px/1.5 -apple-system,system-ui,sans-serif}a{background:#fff;color:#000;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none}</style></head>
+<body><p>Opening today's note</p><a id="go" href="obsidian://daily">Open Obsidian</a>
+<script>
+// The text after # never reaches the server. It can only be added to today's note.
+let text = "";
+try { text = decodeURIComponent(location.hash.slice(1)); } catch {}
+if (text) {
+  const url = "obsidian://daily?append=true&content=" + encodeURIComponent(text);
+  document.getElementById("go").href = url;
+  // Cleared first, so that a reload does not add the questions twice.
+  history.replaceState(null, "", location.pathname);
+  location.href = url;
+}
+</script></body></html>
