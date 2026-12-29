@@ -6,10 +6,11 @@
 // The text after # never reaches the server. It can only be added to today's note.
 let text = "";
 try { text = decodeURIComponent(location.hash.slice(1)); } catch {}
-// "#voice" and "#text" open Obsidian's Quick Capture for an extra note. All else is added to today's note.
-const capture = { voice: "obsidian://capture?type=voice", text: "obsidian://capture?type=text" };
+// "#todo" opens Claude with this request in the message box, unsent. All else is added to today's note.
+const todo = 'Add to-dos to my "Day Panel" widget: in its data.json, append each one to "todos" as {"text", "added": today}. Keep everything else there as it is, and save only data.json. My to-dos: ';
 if (text) {
-  const url = Object.hasOwn(capture, text) ? capture[text] : "obsidian://daily?append=true&content=" + encodeURIComponent(text);
+  const url = text === "todo" ? "claude://claude.ai/new?q=" + encodeURIComponent(todo) : "obsidian://daily?append=true&content=" + encodeURIComponent(text);
+  if (text === "todo") { document.querySelector("p").textContent = "Opening Claude"; document.getElementById("go").textContent = "Open Claude"; }
   document.getElementById("go").href = url;
   // Cleared first, so that a reload does not do it twice.
   history.replaceState(null, "", location.pathname);
