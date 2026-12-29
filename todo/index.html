@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Add a to-do</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#000;color:#fff;font:17px/1.5 -apple-system,system-ui,sans-serif}a{background:#fff;color:#000;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none}</style></head>
+<body><p>Opening Claude</p><a id="go" href="claude://claude.ai/new">Open Claude</a>
+<script>
+// Opens Claude with this request in the message box. It is not sent until you send it.
+const todo = 'Add to-dos to my "Day Panel" widget: in its data.json, append each one to "todos" as {"text", "added": today}. Keep everything else there as it is, and save only data.json. If I say a day or time for one, also add it to my iPhone calendar on that date (all day if I give no time), and end its text with the date, like "Call dentist · Wed, Dec 30". My to-dos: ';
+const url = "claude://claude.ai/new?q=" + encodeURIComponent(todo);
+document.getElementById("go").href = url;
+location.href = url;
+</script></body></html>
